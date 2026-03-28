@@ -1,0 +1,9 @@
+path: datasets/marked_dataset_v1
+
+# 相对 path 的训练集、验证集和测试集图片目录
+train: train/images
+val: valid/images    # Roboflow 导出的验证集通常叫 valid，请以你实际文件夹为准
+test: test/images
+
+names:
+  0: circle
