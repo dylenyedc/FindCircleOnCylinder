@@ -12,16 +12,36 @@
 - 预训练权重（`yolo26n.pt`、`yolov8s.pt`）
 
 ## 快速开始
-
-yolo基于python,建议使用包管理工具以免出现冲突
+克隆项目文件
+```bash
+git clone https://github.com/dylenyedc/FindCircleOnCylinder.git
+```
+yolo基于python,建议使用包管理工具以免出现冲突。首先需要确保你的电脑已正确安装NVIDIA显卡驱动，随后我们将通过安装匹配的PyTorch GPU版本来自动获取CUDA支持。
+使用
+```bash
+nvidia-smi
+```
+检查当前CUDA版本。
 
 ```bash
-conda create -n yolov8 python=3.10.20 -y
+# 1. 创建并激活虚拟环境
+conda create -n yolov8 python=3.10 -y
 conda activate yolov8
-pip install -U ultralytics opencv-python pyyaml
+# 2. 优先安装 GPU 版本的 PyTorch (这里以 CUDA 12.8 为例，换为你自己的CUDA版本)
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+pip install -U ultralytics opencv-python pyyaml -i https://pypi.tuna.tsinghua.edu.cn/simple
 ```
 
-这一步可能耗时较久,需要比较好的网络环境,如果缺乏代理工具可以手动配置国内的镜像源
+对于linux环境，更加推荐使用uv节约生命
+
+```bash
+cd FindCircleOnCylinder
+uv venv --python 3.10
+source .venv/bin/activate
+uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+uv pip install -U ultralytics opencv-python pyyaml -i https://pypi.tuna.tsinghua.edu.cn/simple
+```
+
 
 ## 训练模型
 
