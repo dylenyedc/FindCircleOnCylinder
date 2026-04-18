@@ -1,2 +1,4 @@
 runs/
 result/
+datasets/*
+!datasets/marked_dataset_v1/*
